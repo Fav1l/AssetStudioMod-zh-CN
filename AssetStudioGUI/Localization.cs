@@ -76,6 +76,7 @@ namespace AssetStudioGUI
             { "ID", "编号" },
             { "Preview", "预览" },
             { "Stereo", "立体声" },
+            { "Mono", "单声道" },
             { "Audio Engine supplied by FMOD by Firelight Technologies.", "音频引擎由 Firelight Technologies 的 FMOD 提供。" },
             { "Stopped", "已停止" },
             { "Stopped ", "已停止 " },
@@ -88,6 +89,7 @@ namespace AssetStudioGUI
             { "Pause", "暂停" },
             { "Play", "播放" },
             { "Ready to go", "就绪" },
+            { "None", "无" },
             { "Related assets", "关联资源" },
             { "Select all", "全选" },
             { "Clear selection", "清除选择" },
@@ -202,6 +204,8 @@ namespace AssetStudioGUI
             { "Parsing mode", "解析模式" },
 
             { "Info", "信息" },
+            { "AssetStudio is a tool for exploring, extracting, and exporting assets and asset bundles.", "AssetStudio 是一个用于浏览、解包和导出 Unity 资源与资源包的工具。" },
+            { "* Neither the repository, nor the tool, nor the author of the tool, nor the author of the modification is affiliated with, sponsored, or authorized by Unity Technologies or its affiliates.", "* 本仓库、本工具、工具作者以及修改版作者均与 Unity Technologies 及其关联公司无隶属、赞助或授权关系。" },
             { "Authors", "作者" },
             { "Version", "版本" },
             { "Original author:", "原作者：" },
@@ -227,6 +231,7 @@ namespace AssetStudioGUI
             { "No Object selected for export.", "未选择要导出的对象。" },
             { "No exportable assets loaded", "没有可导出的资源" },
             { "No related assets were found among the visible assets.", "在可见资源中没有找到关联资源。" },
+            { "Unsupported version of FMOD sound. Try to export and convert with an external tool instead.", "不支持这个版本的 FMOD 音频。请尝试导出后用外部工具转换。" },
             { "Too many elements.", "元素数量过多。" },
             { "Resetting program...", "正在重置程序..." },
         };
@@ -238,11 +243,67 @@ namespace AssetStudioGUI
             ("Available space: ", "可用空间："),
             ("Max: ", "最大："),
             ("Using OpenGL Version: ", "OpenGL 版本："),
+            ("Copy ", "复制"),
+            ("Regex error: ", "正则表达式错误："),
+            ("Preview not available, try to export instead. ", "无法预览，请尝试导出。"),
         };
 
-        private static readonly Regex[] Rules =
+        private static readonly (Regex Pattern, string Replacement)[] Rules =
         {
-            new Regex(@"^Selected (\d+) object\(s\)\.$", RegexOptions.Compiled),
+            (new Regex(@"^Selected (\d+) object\(s\)\.$"), "已选中 $1 个对象。"),
+            (new Regex(@"^(\d+)-Channel$"), "$1 声道"),
+            (new Regex(@"^Filter mode: Point", RegexOptions.Multiline), "过滤模式：点采样"),
+            (new Regex(@"^Filter mode: Bilinear", RegexOptions.Multiline), "过滤模式：双线性"),
+            (new Regex(@"^Filter mode: Trilinear", RegexOptions.Multiline), "过滤模式：三线性"),
+            (new Regex(@"^Filter mode: ", RegexOptions.Multiline), "过滤模式："),
+            (new Regex(@"^Wrap mode: Repeat", RegexOptions.Multiline), "环绕模式：重复"),
+            (new Regex(@"^Wrap mode: Clamp", RegexOptions.Multiline), "环绕模式：钳制"),
+            (new Regex(@"^Wrap mode: ", RegexOptions.Multiline), "环绕模式："),
+            (new Regex(@"^Channels: None", RegexOptions.Multiline), "通道：无"),
+            (new Regex(@"^Channels: ", RegexOptions.Multiline), "通道："),
+            (new Regex(@"^Uses texture swizzling: True", RegexOptions.Multiline), "使用纹理重排：是"),
+            (new Regex(@"^Uses texture swizzling: False", RegexOptions.Multiline), "使用纹理重排：否"),
+            (new Regex(@"^Uses texture swizzling: ", RegexOptions.Multiline), "使用纹理重排："),
+            (new Regex(@"^Split alpha: True", RegexOptions.Multiline), "分离 Alpha：是"),
+            (new Regex(@"^Split alpha: False", RegexOptions.Multiline), "分离 Alpha：否"),
+            (new Regex(@"^Split alpha: ", RegexOptions.Multiline), "分离 Alpha："),
+            (new Regex(@"^Keep original size: True", RegexOptions.Multiline), "保持原始尺寸：是"),
+            (new Regex(@"^Keep original size: False", RegexOptions.Multiline), "保持原始尺寸：否"),
+            (new Regex(@"^Keep original size: ", RegexOptions.Multiline), "保持原始尺寸："),
+            (new Regex(@"^Show border: True", RegexOptions.Multiline), "显示边框：是"),
+            (new Regex(@"^Show border: False", RegexOptions.Multiline), "显示边框：否"),
+            (new Regex(@"^Show border: ", RegexOptions.Multiline), "显示边框："),
+            (new Regex(@"^Alpha Mask: On", RegexOptions.Multiline), "Alpha 遮罩：开"),
+            (new Regex(@"^Alpha Mask: Off", RegexOptions.Multiline), "Alpha 遮罩：关"),
+            (new Regex(@"^Alpha Mask: ", RegexOptions.Multiline), "Alpha 遮罩："),
+            (new Regex(@"^Width: ", RegexOptions.Multiline), "宽度："),
+            (new Regex(@"^Height: ", RegexOptions.Multiline), "高度："),
+            (new Regex(@"^Graphics format: ", RegexOptions.Multiline), "图形格式："),
+            (new Regex(@"^Texture format: ", RegexOptions.Multiline), "纹理格式："),
+            (new Regex(@"^Texture count: ", RegexOptions.Multiline), "纹理数量："),
+            (new Regex(@"^Format: ", RegexOptions.Multiline), "格式："),
+            (new Regex(@"^Anisotropic level: ", RegexOptions.Multiline), "各向异性级别："),
+            (new Regex(@"^Mip map bias: ", RegexOptions.Multiline), "Mip 贴图偏移："),
+            (new Regex(@"^Compression format: ", RegexOptions.Multiline), "压缩格式："),
+            (new Regex(@"^Length: ", RegexOptions.Multiline), "长度："),
+            (new Regex(@"^Sample rate: ", RegexOptions.Multiline), "采样率："),
+            (new Regex(@"^Channel count: ", RegexOptions.Multiline), "声道数："),
+            (new Regex(@"^Bit depth: ", RegexOptions.Multiline), "位深度："),
+            (new Regex(@"^Loop Start: ", RegexOptions.Multiline), "循环起点："),
+            (new Regex(@"^Loop End: ", RegexOptions.Multiline), "循环终点："),
+            (new Regex(@"^Sound type: ", RegexOptions.Multiline), "声音类型："),
+            (new Regex(@"^Sound format: ", RegexOptions.Multiline), "声音格式："),
+            (new Regex(@"^Frame rate: ", RegexOptions.Multiline), "帧率："),
+            (new Regex(@"^Model Name: ", RegexOptions.Multiline), "模型名称："),
+            (new Regex(@"^SDK Version: ", RegexOptions.Multiline), "SDK 版本："),
+            (new Regex(@"^Canvas Width: ", RegexOptions.Multiline), "画布宽度："),
+            (new Regex(@"^Canvas Height: ", RegexOptions.Multiline), "画布高度："),
+            (new Regex(@"^Center X: ", RegexOptions.Multiline), "中心 X："),
+            (new Regex(@"^Center Y: ", RegexOptions.Multiline), "中心 Y："),
+            (new Regex(@"^Pixel Per Unit: ", RegexOptions.Multiline), "每单位像素："),
+            (new Regex(@"^Parameter Count: ", RegexOptions.Multiline), "参数数量："),
+            (new Regex(@"^Part Count: ", RegexOptions.Multiline), "部件数量："),
+            (new Regex(@"^Pre-linked AnimationClips: ", RegexOptions.Multiline), "预关联动画片段："),
         };
 
         private static readonly HashSet<string> SkipNames = new HashSet<string>
@@ -260,12 +321,11 @@ namespace AssetStudioGUI
             {
                 return translated;
             }
-            foreach (var rule in Rules)
+            foreach (var (pattern, replacement) in Rules)
             {
-                var match = rule.Match(text);
-                if (match.Success)
+                if (pattern.IsMatch(text))
                 {
-                    return "已选中 " + match.Groups[1].Value + " 个对象。";
+                    text = pattern.Replace(text, replacement);
                 }
             }
             foreach (var (prefix, replacement) in Prefixes)
