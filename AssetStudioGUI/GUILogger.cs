@@ -172,7 +172,7 @@ namespace AssetStudioGUI
             switch (loggerEvent)
             {
                 case LoggerEvent.Error:
-                    MessageBox.Show(message, "错误");
+                    MessageBox.Show(Localization.Translate(message), "错误");
                     break;
                 case LoggerEvent.Warning:
                     action("出现一些警告，详情请查看控制台日志。");
@@ -180,7 +180,7 @@ namespace AssetStudioGUI
                 case LoggerEvent.Debug:
                     break;
                 default:
-                    action(message);
+                    action(Localization.Translate(message));
                     break;
             }
         }
