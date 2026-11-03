@@ -306,12 +306,12 @@ namespace AssetStudioGUI
 
             var (productName, treeNodeCollection) = await Task.Run(BuildAssetData);
             var typeMap = await Task.Run(BuildClassStructure);
-            productName = string.IsNullOrEmpty(productName) ? "no productName" : productName;
+            productName = string.IsNullOrEmpty(productName) ? "无产品名" : productName;
             if (isDarkMode)
                 Progress.Reset();
 
             var serializedFile = assetsManager.AssetsFileList[0];
-            var tuanjieString = serializedFile.version.IsTuanjie ? " - Tuanjie Engine" : "";
+            var tuanjieString = serializedFile.version.IsTuanjie ? " - 团结引擎" : "";
             Text = $"{guiTitle} - {productName} - {serializedFile.version} - {serializedFile.targetPlatformString}{tuanjieString}";
 
             assetListView.VirtualListSize = visibleAssets.Count;

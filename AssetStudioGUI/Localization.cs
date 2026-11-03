@@ -259,6 +259,7 @@ namespace AssetStudioGUI
             (new Regex(@"^Building tree structure\.\.\.$"), "正在构建树结构..."),
             (new Regex(@"^Building tree structure step is skipped$"), "已跳过构建树结构"),
             (new Regex(@"^Finished loading (\d+) file\(s\) with (\d+) exportable assets$"), "已加载 $1 个文件，可导出资源 $2 个"),
+            (new Regex(@"^Finished loading (\d+) file\(s\) with (\d+) exportable assets and (\d+) assets failed to read$"), "已加载 $1 个文件，可导出资源 $2 个，$3 个资源读取失败"),
             (new Regex(@"^Finished extracting (\d+) files\.$"), "已解压 $1 个文件。"),
             (new Regex(@"^\[(\d+)/(\d+)\] Exported (.*)$"), "[$1/$2] 已导出 $3"),
             (new Regex(@"^Exporting (.+)\.fbx$"), "正在导出 $1.fbx"),
