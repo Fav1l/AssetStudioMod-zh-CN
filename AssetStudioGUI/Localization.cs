@@ -119,7 +119,7 @@ namespace AssetStudioGUI
             { "ExportRaw: Extract raw byte array from MonoBehaviour assets", "导出原始数据：从 MonoBehaviour 资源提取原始字节数组" },
             { "Overwrite existing files", "覆盖已有文件" },
             { "Max: ", "最大：" },
-            { "Export in parallel with number of tasks", "并行导出，任务数" },
+            { "Export in parallel with number of tasks", "按任务数并行导出" },
             { "File name format", "文件名格式" },
             { "Export sprites with alpha mask applied (if exists)", "导出精灵时应用透明遮罩（若存在）" },
             { "Open folder after export", "导出后打开文件夹" },
@@ -212,12 +212,12 @@ namespace AssetStudioGUI
             { "GitHub page", "GitHub 页面" },
             { "Author of mod:", "修改版作者：" },
             { "Product name:", "产品名称：" },
-            { "Mod version:", "修改版版本：" },
+            { "Mod version:", "修改版版本号：" },
             { "Based on:", "基于：" },
             { "Check for Updates", "检查更新" },
             { "License", "许可证" },
 
-            { "Only supported export.", "仅支持导出。" },
+            { "Only supported export.", "该资源仅支持导出。" },
             { "Can be exported to FBX file.", "可以导出为 FBX 文件。" },
             { "Can be exported with Animator or Objects", "可以随动画控制器或对象一起导出" },
             { "Unsupported image for preview", "该图像无法预览" },
@@ -232,6 +232,15 @@ namespace AssetStudioGUI
             { "No exportable assets loaded", "没有可导出的资源" },
             { "No related assets were found among the visible assets.", "在可见资源中没有找到关联资源。" },
             { "Unsupported version of FMOD sound. Try to export and convert with an external tool instead.", "不支持这个版本的 FMOD 音频。请尝试导出后用外部工具转换。" },
+            { "Check this option will display all types assets. Not extractable assets can export the RAW file.", "选中后会显示所有类型的资源。不可提取的资源可以导出原始文件。" },
+            { "(Will have an effect if an asset bundle contains typetree info)\r\nSlower but can parse modified assets.\r\nOnly for Texture2D, AnimationClip, Material and SkinnedMeshRenderer assets for now.", "(仅当资源包包含类型树信息时生效)\r\n速度较慢，但可以解析被修改过的资源。\r\n目前仅支持 Texture2D、AnimationClip、Material 和 SkinnedMeshRenderer 资源。" },
+            { "If not selected, any bundles less than 2GB will be decompressed to RAM", "未选中时，小于 2GB 的资源包会解压到内存" },
+            { "You can disable tree structure building if you don't use the Scene Hierarchy tab", "如果你不使用场景层级标签页，可以关闭树结构构建" },
+            { "Toggle the loading and preview of readable assets, such as images, sounds, text, etc.\r\nDisable preview if you have performance or compatibility issues.", "控制可读资源（图像、声音、文本等）的加载与预览。\r\n如果遇到性能或兼容问题，可以关闭预览。" },
+            { "Toggle the overlay that shows information about each asset, eg. image size, format, audio bitrate, etc.", "控制资源信息浮层的显示，例如图像尺寸、格式、音频码率等。" },
+            { "Autoplay AudioClip assets when selected", "选中 AudioClip 资源时自动播放" },
+            { "Specify full Unity version, including letters at the end\r\nExample: 2022.3.2f1", "填写完整的 Unity 版本号，包含末尾字母\r\n例如：2022.3.2f1" },
+            { "Custom Unity version\r\n- Double click to reset", "自定义 Unity 版本\r\n- 双击可重置" },
             { "Unable to load object", "无法加载对象" },
             { "Unknown data was detected after the end of the bundle.", "在资源包末尾检测到未知数据。" },
             { "AudioData size shouldn't be 0", "音频数据大小不应为 0" },
@@ -475,6 +484,14 @@ namespace AssetStudioGUI
             if (text != item.Text)
             {
                 item.Text = text;
+            }
+            if (!string.IsNullOrEmpty(item.ToolTipText))
+            {
+                var toolTip = Translate(item.ToolTipText);
+                if (toolTip != item.ToolTipText)
+                {
+                    item.ToolTipText = toolTip;
+                }
             }
             if (item is ToolStripComboBox comboBox)
             {

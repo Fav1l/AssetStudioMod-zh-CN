@@ -2040,7 +2040,7 @@ namespace AssetStudioGUI
                         if (item.Name == "MonoBehaviour (Live2D Model)")
                             filterMoc = true;
                         else
-                            show.Add((ClassIDType)Enum.Parse(typeof(ClassIDType), item.Text));
+                            show.Add((ClassIDType)Enum.Parse(typeof(ClassIDType), item.Name));
                     }
                 }
                 visibleAssets = filterMoc
