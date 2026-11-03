@@ -74,7 +74,25 @@ namespace AssetStudioGUI
 
         private static string ColorLogLevel(LoggerEvent logLevel)
         {
-            var formattedLevel = $"[{logLevel}]";
+            string formattedLevel;
+            switch (logLevel)
+            {
+                case LoggerEvent.Info:
+                    formattedLevel = "[信息]";
+                    break;
+                case LoggerEvent.Warning:
+                    formattedLevel = "[警告]";
+                    break;
+                case LoggerEvent.Error:
+                    formattedLevel = "[错误]";
+                    break;
+                case LoggerEvent.Debug:
+                    formattedLevel = "[调试]";
+                    break;
+                default:
+                    formattedLevel = $"[{logLevel}]";
+                    break;
+            }
             switch (logLevel)
             {
                 case LoggerEvent.Info:
@@ -166,7 +184,7 @@ namespace AssetStudioGUI
             //Console logger
             if (!ShowDebugMessage && loggerEvent == LoggerEvent.Debug)
                 return;
-            LogToConsole(loggerEvent, message);
+            LogToConsole(loggerEvent, Localization.Translate(message));
 
             //GUI logger
             switch (loggerEvent)
