@@ -151,7 +151,7 @@
             this.parallelExportMaxLabel.Size = new System.Drawing.Size(81, 26);
             this.parallelExportMaxLabel.TabIndex = 9;
             this.parallelExportMaxLabel.Text = "Max: ";
-            this.optionTooltip.SetToolTip(this.parallelExportMaxLabel, "*The maximum number matches the number of CPU cores");
+            this.optionTooltip.SetToolTip(this.parallelExportMaxLabel, "*最大数量与 CPU 核心数一致");
             // 
             // parallelExportCheckBox
             // 
@@ -165,7 +165,7 @@
             this.parallelExportCheckBox.Size = new System.Drawing.Size(228, 19);
             this.parallelExportCheckBox.TabIndex = 7;
             this.parallelExportCheckBox.Text = "Export in parallel with number of tasks";
-            this.optionTooltip.SetToolTip(this.parallelExportCheckBox, "*Requires slightly more RAM than in single-task mode");
+            this.optionTooltip.SetToolTip(this.parallelExportCheckBox, "*比单任务模式需要稍多内存");
             this.parallelExportCheckBox.UseVisualStyleBackColor = true;
             this.parallelExportCheckBox.CheckedChanged += new System.EventHandler(this.parallelExportCheckBox_CheckedChanged);
             // 
@@ -256,7 +256,7 @@
             this.restoreExtensionName.Size = new System.Drawing.Size(300, 19);
             this.restoreExtensionName.TabIndex = 4;
             this.restoreExtensionName.Text = "Try to restore/Use original TextAsset extension name";
-            this.optionTooltip.SetToolTip(this.restoreExtensionName, "If not checked, AssetStudio will export all TextAssets with the \".txt\" extension");
+            this.optionTooltip.SetToolTip(this.restoreExtensionName, "未选中时，AssetStudio 会用 \".txt\" 扩展名导出全部 TextAsset");
             this.restoreExtensionName.UseVisualStyleBackColor = true;
             // 
             // assetGroupOptions
@@ -397,8 +397,7 @@
             this.l2dAssetSearchByFilenameCheckBox.Size = new System.Drawing.Size(297, 19);
             this.l2dAssetSearchByFilenameCheckBox.TabIndex = 5;
             this.l2dAssetSearchByFilenameCheckBox.Text = "Search for model-related Live2D assets by file name";
-            this.optionTooltip.SetToolTip(this.l2dAssetSearchByFilenameCheckBox, "Preferred option if all l2d assets of a single model are stored in a single file " +
-        "or containers are obfuscated");
+            this.optionTooltip.SetToolTip(this.l2dAssetSearchByFilenameCheckBox, "如果单个模型的全部 Live2D 资源都存放在同一个文件里，或容器名称被混淆，建议使用这个选项");
             this.l2dAssetSearchByFilenameCheckBox.UseVisualStyleBackColor = true;
             this.l2dAssetSearchByFilenameCheckBox.CheckedChanged += new System.EventHandler(this.l2dAssetSearchByFilenameCheckBox_CheckedChanged);
             // 
@@ -459,7 +458,7 @@
             this.l2dMonoBehaviourRadioButton.TabIndex = 0;
             this.l2dMonoBehaviourRadioButton.TabStop = true;
             this.l2dMonoBehaviourRadioButton.Text = "MonoBehaviour (Fade motion)";
-            this.optionTooltip.SetToolTip(this.l2dMonoBehaviourRadioButton, "If no Fade motions are found, the AnimationClip method will be used");
+            this.optionTooltip.SetToolTip(this.l2dMonoBehaviourRadioButton, "如果没有找到淡入淡出动作，会改用 AnimationClip 方式");
             this.l2dMonoBehaviourRadioButton.UseVisualStyleBackColor = true;
             // 
             // l2dMotionExportMethodLabel
@@ -481,7 +480,7 @@
             this.l2dForceBezierCheckBox.Size = new System.Drawing.Size(338, 19);
             this.l2dForceBezierCheckBox.TabIndex = 4;
             this.l2dForceBezierCheckBox.Text = "Smooth motions (calc Linear segments as Bezier segments)";
-            this.optionTooltip.SetToolTip(this.l2dForceBezierCheckBox, "May help if the exported motions look jerky/not smooth enough");
+            this.optionTooltip.SetToolTip(this.l2dForceBezierCheckBox, "导出的动作看起来生硬或不够平滑时可以尝试");
             this.l2dForceBezierCheckBox.UseVisualStyleBackColor = true;
             // 
             // fbxResetButton
@@ -522,7 +521,7 @@
             this.uvIndicesCheckedListBox.ScrollAlwaysVisible = true;
             this.uvIndicesCheckedListBox.Size = new System.Drawing.Size(151, 93);
             this.uvIndicesCheckedListBox.TabIndex = 18;
-            this.optionTooltip.SetToolTip(this.uvIndicesCheckedListBox, "Checked UVs will be exported (if they exist)");
+            this.optionTooltip.SetToolTip(this.uvIndicesCheckedListBox, "勾选的 UV 会被导出（如果存在）");
             this.uvIndicesCheckedListBox.SelectedIndexChanged += new System.EventHandler(this.uvIndicesCheckedListBox_SelectedIndexChanged);
             // 
             // uvTypesListBox
@@ -559,8 +558,7 @@
             this.exportAllUvsAsDiffuseMaps.Size = new System.Drawing.Size(183, 19);
             this.exportAllUvsAsDiffuseMaps.TabIndex = 20;
             this.exportAllUvsAsDiffuseMaps.Text = "Export all UVs as diffuse maps";
-            this.optionTooltip.SetToolTip(this.exportAllUvsAsDiffuseMaps, "Check if some UV maps are missing after export (e.g. in Blender). But this can al" +
-        "so cause some bugs with UVs.");
+            this.optionTooltip.SetToolTip(this.exportAllUvsAsDiffuseMaps, "导出后如果部分 UV 丢失（例如在 Blender 中），可以勾选这个选项。但它也可能导致一些 UV 相关的问题。");
             this.exportAllUvsAsDiffuseMaps.UseVisualStyleBackColor = true;
             this.exportAllUvsAsDiffuseMaps.CheckedChanged += new System.EventHandler(this.exportAllUvsAsDiffuseMaps_CheckedChanged);
             // 
@@ -779,8 +777,7 @@
             this.l2dFilterTexturesCheckBox.Size = new System.Drawing.Size(146, 19);
             this.l2dFilterTexturesCheckBox.TabIndex = 6;
             this.l2dFilterTexturesCheckBox.Text = "Filter textures by name";
-            this.optionTooltip.SetToolTip(this.l2dFilterTexturesCheckBox, "If specified, Studio will only export model textures with \"texture\" in their name" +
-        "s");
+            this.optionTooltip.SetToolTip(this.l2dFilterTexturesCheckBox, "选中后，Studio 只导出名称中包含 \"texture\" 的模型贴图");
             this.l2dFilterTexturesCheckBox.UseVisualStyleBackColor = true;
             // 
             // optionsTabControl

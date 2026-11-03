@@ -14,6 +14,7 @@ namespace AssetStudioGUI
         public StudioOptionsForm(AssetsManagerOptions studioOptions)
         {
             InitializeComponent();
+            Localization.Apply(this);
             _studioOptions = studioOptions;
 
             cachePathLabel.AutoSize = IsWine; //to disable AutoEllipsis in Wine

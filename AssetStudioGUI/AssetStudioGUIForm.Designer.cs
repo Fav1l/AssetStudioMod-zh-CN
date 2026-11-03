@@ -977,7 +977,7 @@
             this.treeSearch.Name = "treeSearch";
             this.treeSearch.Size = new System.Drawing.Size(470, 16);
             this.treeSearch.TabIndex = 1;
-            this.treeSearch.Text = " Search ";
+            this.treeSearch.Text = " 搜索 ";
             this.treeSearch.TextChanged += new System.EventHandler(this.treeSearch_TextChanged);
             this.treeSearch.Enter += new System.EventHandler(this.treeSearch_Enter);
             this.treeSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.treeSearch_KeyDown);
@@ -1071,7 +1071,7 @@
             this.listSearch.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.None;
             this.listSearch.Size = new System.Drawing.Size(331, 16);
             this.listSearch.TabIndex = 1;
-            this.listSearch.Text = " Filter ";
+            this.listSearch.Text = " 筛选 ";
             this.listSearch.WordWrap = false;
             this.listSearch.TextChanged += new System.EventHandler(this.ListSearchTextChanged);
             this.listSearch.Enter += new System.EventHandler(this.listSearch_Enter);

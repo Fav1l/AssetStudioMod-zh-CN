@@ -10,6 +10,7 @@ namespace AssetStudioGUI
         public AboutForm()
         {
             InitializeComponent();
+            Localization.Apply(this);
             var arch = Environment.Is64BitProcess ? "x64" : "x32";
             var appAssembly = typeof(Program).Assembly.GetName();
             var productName = appAssembly.Name;

@@ -109,7 +109,7 @@
             this.customUnityVersionTextBox.Name = "customUnityVersionTextBox";
             this.customUnityVersionTextBox.Size = new System.Drawing.Size(121, 23);
             this.customUnityVersionTextBox.TabIndex = 1;
-            this.toolTip1.SetToolTip(this.customUnityVersionTextBox, "Specify full Unity version, including letters at the end\r\nExample: 2022.3.2f1");
+            this.toolTip1.SetToolTip(this.customUnityVersionTextBox, "填写完整的 Unity 版本号，包含末尾字母\r\n例如：2022.3.2f1");
             this.customUnityVersionTextBox.Enter += new System.EventHandler(this.customUnityVersionTextBox_Enter);
             this.customUnityVersionTextBox.Leave += new System.EventHandler(this.customUnityVersionTextBox_Leave);
             // 
@@ -121,7 +121,7 @@
             this.customUnityVersionLabel.Size = new System.Drawing.Size(124, 15);
             this.customUnityVersionLabel.TabIndex = 0;
             this.customUnityVersionLabel.Text = "Custom Unity version:";
-            this.toolTip1.SetToolTip(this.customUnityVersionLabel, "Specify full Unity version, including letters at the end\r\nExample: 2022.3.2f1");
+            this.toolTip1.SetToolTip(this.customUnityVersionLabel, "填写完整的 Unity 版本号，包含末尾字母\r\n例如：2022.3.2f1");
             // 
             // decompressionGroupBox
             // 
@@ -150,7 +150,7 @@
             this.customBlockCompressionComboBox.Name = "customBlockCompressionComboBox";
             this.customBlockCompressionComboBox.Size = new System.Drawing.Size(121, 23);
             this.customBlockCompressionComboBox.TabIndex = 3;
-            this.toolTip1.SetToolTip(this.customBlockCompressionComboBox, "Selected compression type will override detected type from an asset bundle");
+            this.toolTip1.SetToolTip(this.customBlockCompressionComboBox, "选中的压缩类型会覆盖从资源包中检测到的类型");
             // 
             // customBlockCompressionLabel
             // 
@@ -174,7 +174,7 @@
             this.customBlockInfoCompressionComboBox.Name = "customBlockInfoCompressionComboBox";
             this.customBlockInfoCompressionComboBox.Size = new System.Drawing.Size(121, 23);
             this.customBlockInfoCompressionComboBox.TabIndex = 1;
-            this.toolTip1.SetToolTip(this.customBlockInfoCompressionComboBox, "Selected compression type will override detected type from an asset bundle");
+            this.toolTip1.SetToolTip(this.customBlockInfoCompressionComboBox, "选中的压缩类型会覆盖从资源包中检测到的类型");
             // 
             // customBlockInfoCompressionLabel
             // 

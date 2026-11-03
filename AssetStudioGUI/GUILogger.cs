@@ -60,7 +60,7 @@ namespace AssetStudioGUI
             loggerInitString = $"{appAssembly.Name} v{appAssembly.Version} [{arch}] [{frameworkName}]";
             try
             {
-                Console.Title = $"Console Logger - {appAssembly.Name} v{appAssembly.Version}";
+                Console.Title = $"控制台日志 - AssetStudioMod 中文版 v{appAssembly.Version}";
                 Console.OutputEncoding = System.Text.Encoding.UTF8;
             }
             catch
@@ -172,10 +172,10 @@ namespace AssetStudioGUI
             switch (loggerEvent)
             {
                 case LoggerEvent.Error:
-                    MessageBox.Show(message, "Error");
+                    MessageBox.Show(message, "错误");
                     break;
                 case LoggerEvent.Warning:
-                    action("Some warnings occurred. See Console Logger for details.");
+                    action("出现一些警告，详情请查看控制台日志。");
                     break;
                 case LoggerEvent.Debug:
                     break;

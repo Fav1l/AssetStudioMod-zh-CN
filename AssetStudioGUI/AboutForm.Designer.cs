@@ -116,8 +116,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(398, 49);
             this.label2.TabIndex = 0;
-            this.label2.Text = "AssetStudio is a tool for exploring, extracting, and exporting assets and asset b" +
-    "undles.";
+            this.label2.Text = "AssetStudio 是一个用于浏览、解包和导出 Unity 资源与资源包的工具。";
             this.label2.UseCompatibleTextRendering = true;
             // 
             // textBox2
@@ -135,9 +134,7 @@
             this.textBox2.Size = new System.Drawing.Size(407, 51);
             this.textBox2.TabIndex = 5;
             this.textBox2.TabStop = false;
-            this.textBox2.Text = "* Neither the repository, nor the tool, nor the author of the tool, nor the autho" +
-    "r of the modification is affiliated with, sponsored, or authorized by Unity Tech" +
-    "nologies or its affiliates.";
+            this.textBox2.Text = "* 本仓库、本工具、工具作者以及修改版作者均与 Unity Technologies 及其关联公司无隶属、赞助或授权关系。";
             // 
             // label11
             // 

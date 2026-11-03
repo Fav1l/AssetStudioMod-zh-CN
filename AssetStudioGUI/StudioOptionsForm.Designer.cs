@@ -101,7 +101,7 @@
             this.buildSceneHierarchyCheckBox.Size = new System.Drawing.Size(348, 19);
             this.buildSceneHierarchyCheckBox.TabIndex = 0;
             this.buildSceneHierarchyCheckBox.Text = "Build scene hierarchy";
-            this.toolTip1.SetToolTip(this.buildSceneHierarchyCheckBox, "You can disable tree structure building if you don\'t use the Scene Hierarchy tab");
+            this.toolTip1.SetToolTip(this.buildSceneHierarchyCheckBox, "如果你不使用场景层级标签页，可以关闭树结构构建");
             this.buildSceneHierarchyCheckBox.UseVisualStyleBackColor = true;
             // 
             // cacheGroupBox
@@ -129,7 +129,7 @@
             this.alwaysDecompressToDiskCheckBox.Size = new System.Drawing.Size(345, 19);
             this.alwaysDecompressToDiskCheckBox.TabIndex = 4;
             this.alwaysDecompressToDiskCheckBox.Text = "Decompress asset bundles to disk (cache dir)";
-            this.toolTip1.SetToolTip(this.alwaysDecompressToDiskCheckBox, "If not selected, any bundles less than 2GB will be decompressed to RAM");
+            this.toolTip1.SetToolTip(this.alwaysDecompressToDiskCheckBox, "未选中时，小于 2GB 的资源包会解压到内存");
             this.alwaysDecompressToDiskCheckBox.UseVisualStyleBackColor = true;
             // 
             // cacheFreeSpaceLabel
@@ -204,8 +204,7 @@
             this.displayAllCheckBox.Size = new System.Drawing.Size(348, 19);
             this.displayAllCheckBox.TabIndex = 1;
             this.displayAllCheckBox.Text = "Display all assets";
-            this.toolTip1.SetToolTip(this.displayAllCheckBox, "Check this option will display all types assets. Not extractable assets can expor" +
-        "t the RAW file.");
+            this.toolTip1.SetToolTip(this.displayAllCheckBox, "选中后会显示所有类型的资源。不可提取的资源可以导出原始文件。");
             this.displayAllCheckBox.UseVisualStyleBackColor = true;
             // 
             // parseByTypetreeCheckBox
@@ -219,9 +218,7 @@
             this.parseByTypetreeCheckBox.Size = new System.Drawing.Size(348, 19);
             this.parseByTypetreeCheckBox.TabIndex = 3;
             this.parseByTypetreeCheckBox.Text = "Parse assets using their typetree";
-            this.toolTip1.SetToolTip(this.parseByTypetreeCheckBox, "(Will have an effect if an asset bundle contains typetree info)\r\nSlower but can p" +
-        "arse modified assets.\r\nOnly for Texture2D, AnimationClip, Material and SkinnedMe" +
-        "shRenderer assets for now.");
+            this.toolTip1.SetToolTip(this.parseByTypetreeCheckBox, "(仅当资源包包含类型树信息时生效)\r\n速度较慢，但可以解析被修改过的资源。\r\n目前仅支持 Texture2D、AnimationClip、Material 和 SkinnedMeshRenderer 资源。");
             this.parseByTypetreeCheckBox.UseVisualStyleBackColor = true;
             // 
             // meshPreProcessingCheckBox
@@ -233,7 +230,7 @@
             this.meshPreProcessingCheckBox.Size = new System.Drawing.Size(348, 19);
             this.meshPreProcessingCheckBox.TabIndex = 2;
             this.meshPreProcessingCheckBox.Text = "Pre-process Mesh assets during loading";
-            this.toolTip1.SetToolTip(this.meshPreProcessingCheckBox, "Requires more RAM");
+            this.toolTip1.SetToolTip(this.meshPreProcessingCheckBox, "需要更多内存");
             this.meshPreProcessingCheckBox.UseVisualStyleBackColor = true;
             // 
             // OKbutton

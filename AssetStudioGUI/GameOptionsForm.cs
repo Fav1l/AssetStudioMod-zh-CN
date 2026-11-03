@@ -9,12 +9,13 @@ namespace AssetStudioGUI
 {
     public partial class GameOptionsForm : Form
     {
-        private static readonly string SampleVersion = "e.g. 2022.3.2f1";
+        private static readonly string SampleVersion = "例如 2022.3.2f1";
         private readonly GameSpecificOptions _gameOptions;
 
         public GameOptionsForm(GameSpecificOptions gameOptions)
         {
             InitializeComponent();
+            Localization.Apply(this);
             _gameOptions = gameOptions;
             if (gameOptions.CustomUnityVersion != null)
             {

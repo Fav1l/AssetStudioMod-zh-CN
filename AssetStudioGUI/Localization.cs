@@ -1,0 +1,388 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using System.Windows.Forms;
+
+namespace AssetStudioGUI
+{
+    internal static class Localization
+    {
+        private static readonly Dictionary<string, string> Map = new Dictionary<string, string>
+        {
+            { "File", "文件" },
+            { "Load file...", "加载文件..." },
+            { "Load folder...", "加载文件夹..." },
+            { "Extract file...", "解压文件..." },
+            { "Extract folder...", "解压文件夹..." },
+            { "Options", "选项" },
+            { "Display all assets", "显示全部资源" },
+            { "Parse assets using their typetree", "使用类型树解析资源" },
+            { "Decompress bundles to disk", "将资源包解压到磁盘" },
+            { "Build scene hierarchy", "构建场景层级" },
+            { "More options...", "更多选项..." },
+            { "Enable preview", "启用预览" },
+            { "Display asset information", "显示资源信息" },
+            { "Autoplay audio assets", "自动播放音频资源" },
+            { "Use tree view to display dump", "使用树形视图显示转储" },
+            { "Game-specific options", "游戏专用选项" },
+            { "Custom Unity version", "自定义 Unity 版本" },
+            { "Save current options to disk...", "将当前选项保存到磁盘..." },
+            { "Export options...", "导出选项..." },
+            { "Model", "模型" },
+            { "Export all objects (split)", "导出全部对象（拆分）" },
+            { "Export selected objects (split)", "导出选中对象（拆分）" },
+            { "Export selected objects (split) + selected AnimationClips", "导出选中对象（拆分）+ 选中的动画片段" },
+            { "Export selected objects (merge)", "导出选中对象（合并）" },
+            { "Export selected objects (merge) + selected AnimationClips", "导出选中对象（合并）+ 选中的动画片段" },
+            { "Export", "导出" },
+            { "All assets", "全部资源" },
+            { "Selected assets", "选中资源" },
+            { "Filtered assets", "筛选结果" },
+            { "Animator + selected AnimationClips", "动画控制器 + 选中的动画片段" },
+            { "Raw", "原始数据" },
+            { "Dump", "转储" },
+            { "JSON Dump", "JSON 转储" },
+            { "Live2D Cubism models", "Live2D Cubism 模型" },
+            { "All models", "全部模型" },
+            { "Selected models", "选中模型" },
+            { "Model + selected Fade Motion List", "模型 + 选中的淡入淡出动作列表" },
+            { "Model + selected Fade motions", "模型 + 选中的淡入淡出动作" },
+            { "Model + selected AnimationClip motions", "模型 + 选中的动画片段动作" },
+            { "Asset list to XML", "资源列表导出为 XML" },
+            { "Filter Type", "筛选类型" },
+            { "All", "全部" },
+            { "Debug", "调试" },
+            { "Show console logger", "显示控制台日志" },
+            { "Show debug messages in console logger", "在控制台日志中显示调试信息" },
+            { "Write log to file", "将日志写入文件" },
+            { "Display asset debug info", "显示资源调试信息" },
+            { "Export class structures...", "导出类结构..." },
+            { "About", "关于" },
+            { "Color Theme", "配色主题" },
+            { "Use system setting", "跟随系统" },
+            { "Light", "浅色" },
+            { "Dark", "深色" },
+            { "Scene Hierarchy", "场景层级" },
+            { "Exact search", "精确搜索" },
+            { "Asset List", "资源列表" },
+            { "Name", "名称" },
+            { "Container", "容器" },
+            { "Type", "类型" },
+            { "PathID", "路径 ID" },
+            { "Size", "大小" },
+            { "Asset Classes", "资源类别" },
+            { "ID", "编号" },
+            { "Preview", "预览" },
+            { "Stereo", "立体声" },
+            { "Audio Engine supplied by FMOD by Firelight Technologies.", "音频引擎由 Firelight Technologies 的 FMOD 提供。" },
+            { "Stopped", "已停止" },
+            { "Stopped ", "已停止 " },
+            { "Playing", "播放中" },
+            { "Playing ", "播放中 " },
+            { "Paused", "已暂停" },
+            { "Paused ", "已暂停 " },
+            { "Loop", "循环" },
+            { "Stop", "停止" },
+            { "Pause", "暂停" },
+            { "Play", "播放" },
+            { "Ready to go", "就绪" },
+            { "Related assets", "关联资源" },
+            { "Select all", "全选" },
+            { "Clear selection", "清除选择" },
+            { "Expand all", "全部展开" },
+            { "Collapse all", "全部折叠" },
+            { "Copy text", "复制文本" },
+            { "Export selected assets", "导出选中资源" },
+            { "Dump selected assets", "转储选中资源" },
+            { "Export Animator + selected AnimationClips", "导出动画控制器 + 选中的动画片段" },
+            { "Export as Live2D model(s)", "导出为 Live2D 模型" },
+            { "Export Live2D model + selected Fade Motion List", "导出 Live2D 模型 + 选中的淡入淡出动作列表" },
+            { "Export Live2D model + selected Fade motions", "导出 Live2D 模型 + 选中的淡入淡出动作" },
+            { "Export Live2D model + selected AnimationClips", "导出 Live2D 模型 + 选中的动画片段" },
+            { "Show parent Texture2D asset", "显示上级 Texture2D 资源" },
+            { "Go to scene hierarchy", "转到场景层级" },
+            { "Show original file", "显示原始文件" },
+            { "Copy name", "复制名称" },
+            { "Copy value", "复制数值" },
+
+            { "OK", "确定" },
+            { "Cancel", "取消" },
+            { "Export options", "导出选项" },
+            { "General", "常规" },
+            { "Images", "图像" },
+            { "FBX", "FBX" },
+            { "Cubism Live2D", "Cubism Live2D" },
+            { "ExportRaw: Extract raw byte array from MonoBehaviour assets", "导出原始数据：从 MonoBehaviour 资源提取原始字节数组" },
+            { "Overwrite existing files", "覆盖已有文件" },
+            { "Max: ", "最大：" },
+            { "Export in parallel with number of tasks", "并行导出，任务数" },
+            { "File name format", "文件名格式" },
+            { "Export sprites with alpha mask applied (if exists)", "导出精灵时应用透明遮罩（若存在）" },
+            { "Open folder after export", "导出后打开文件夹" },
+            { "Try to restore/Use original TextAsset extension name", "尝试恢复/使用原始 TextAsset 扩展名" },
+            { "Group exported assets by", "资源分组方式" },
+            { "Convert FMOD AudioClip to WAV(PCM)", "将 FMOD 音频转换为 WAV(PCM)" },
+            { "Convert Texture2D", "转换 Texture2D" },
+            { "Search for model-related Live2D assets by file name", "按文件名搜索模型相关的 Live2D 资源" },
+            { "Group exported models by", "模型分组方式" },
+            { "AnimationClip", "动画片段" },
+            { "MonoBehaviour (Fade motion)", "MonoBehaviour（淡入淡出动作）" },
+            { "Motion export method", "动作导出方式" },
+            { "Smooth motions (calc Linear segments as Bezier segments)", "平滑动作（将线性段按贝塞尔段计算）" },
+            { "Reset", "重置" },
+            { "UV type bindings", "UV 类型绑定" },
+            { "Export all UVs as diffuse maps", "将所有 UV 作为漫反射贴图导出" },
+            { "Export blendshape", "导出混合形状" },
+            { "Export animations", "导出动画" },
+            { "ScaleFactor", "缩放系数" },
+            { "FBXFormat", "FBX 格式" },
+            { "FBXVersion", "FBX 版本" },
+            { "BoneSize", "骨骼大小" },
+            { "Export skins", "导出蒙皮" },
+            { "FilterPrecision", "过滤精度" },
+            { "All nodes cast to bone", "所有节点转为骨骼" },
+            { "Export all nodes", "导出全部节点" },
+            { "EulerFilter", "欧拉角过滤" },
+            { "Filter textures by name", "按名称筛选贴图" },
+            { "Keep original sprite sizes", "保留原始精灵尺寸" },
+            { "Dump materials", "转储材质" },
+
+            { "asset name", "资源名称" },
+            { "asset name@pathID", "资源名称@路径ID" },
+            { "pathID", "路径ID" },
+            { "asset name@hash (images only)", "资源名称@哈希（仅图像）" },
+            { "type name", "类型名称" },
+            { "container path", "容器路径" },
+            { "container path full (with name)", "容器完整路径（含名称）" },
+            { "source file name", "源文件名" },
+            { "scene hierarchy", "场景层级" },
+            { "do not group", "不分组" },
+            { "model name", "模型名称" },
+            { "Binary", "二进制" },
+            { "Ascii", "ASCII" },
+            { "Diffuse", "漫反射" },
+            { "NormalMap", "法线贴图" },
+            { "Displacement", "置换" },
+            { "Specular", "高光" },
+            { "Bump", "凹凸" },
+            { "Emissive", "自发光" },
+            { "Ambient", "环境光" },
+            { "Shininess", "光泽度" },
+            { "Reflection", "反射" },
+            { "Transparency", "透明" },
+
+            { "GUI components", "界面组件" },
+            { "Disk cache", "磁盘缓存" },
+            { "Decompress asset bundles to disk (cache dir)", "将资源包解压到磁盘（缓存目录）" },
+            { "Available space:", "可用空间：" },
+            { "Cache directory: <program folder>", "缓存目录：<程序目录>" },
+            { "Select", "选择" },
+            { "Assets", "资源" },
+            { "Asset parsing", "资源解析" },
+            { "Pre-process Mesh assets during loading", "加载时预处理网格资源" },
+            { "Studio options", "Studio 选项" },
+
+            { "Unity version", "Unity 版本" },
+            { "Custom legacy Unity version:", "自定义旧版 Unity 版本：" },
+            { "Custom Unity version:", "自定义 Unity 版本：" },
+            { "Decompression options", "解压选项" },
+            { "Block compression type", "数据块压缩类型" },
+            { "BlockInfo compression type", "块信息压缩类型" },
+            { "Close", "关闭" },
+            { "Save to disk", "保存到磁盘" },
+            { "Apply", "应用" },
+            { "Asset Bundles", "资源包" },
+            { "Meshes", "网格" },
+            { "Tuanjie engine", "团结引擎" },
+            { "Unity mesh", "Unity 网格" },
+            { "Tuanjie mesh", "团结网格" },
+            { "Auto", "自动" },
+            { "Parsing mode", "解析模式" },
+
+            { "Info", "信息" },
+            { "Authors", "作者" },
+            { "Version", "版本" },
+            { "Original author:", "原作者：" },
+            { "GitHub page", "GitHub 页面" },
+            { "Author of mod:", "修改版作者：" },
+            { "Product name:", "产品名称：" },
+            { "Mod version:", "修改版版本：" },
+            { "Based on:", "基于：" },
+            { "Check for Updates", "检查更新" },
+            { "License", "许可证" },
+
+            { "Only supported export.", "仅支持导出。" },
+            { "Can be exported to FBX file.", "可以导出为 FBX 文件。" },
+            { "Can be exported with Animator or Objects", "可以随动画控制器或对象一起导出" },
+            { "Unsupported image for preview", "该图像无法预览" },
+            { "'Ctrl'+'R'/'G'/'B'/'A' for Channel Toggle", "按 Ctrl+R/G/B/A 切换通道" },
+            { "Unsupported shader", "不支持的着色器" },
+            { "Can be exported as Live2D Cubism model.", "可以导出为 Live2D Cubism 模型。" },
+            { "Unsupported font for preview.", "该字体无法预览。" },
+            { "Mesh can't be previewed.", "网格无法预览。" },
+            { "Unable to preview this mesh", "无法预览该网格" },
+            { "No Objects available for export", "没有可导出的对象" },
+            { "No Object selected for export.", "未选择要导出的对象。" },
+            { "No exportable assets loaded", "没有可导出的资源" },
+            { "No related assets were found among the visible assets.", "在可见资源中没有找到关联资源。" },
+            { "Too many elements.", "元素数量过多。" },
+            { "Resetting program...", "正在重置程序..." },
+        };
+
+        private static readonly (string Prefix, string Replacement)[] Prefixes =
+        {
+            ("AssetStudioModGUI v", "AssetStudioMod 中文版 v"),
+            ("Cache directory: ", "缓存目录："),
+            ("Available space: ", "可用空间："),
+            ("Max: ", "最大："),
+            ("Using OpenGL Version: ", "OpenGL 版本："),
+        };
+
+        private static readonly Regex[] Rules =
+        {
+            new Regex(@"^Selected (\d+) object\(s\)\.$", RegexOptions.Compiled),
+        };
+
+        private static readonly HashSet<string> SkipNames = new HashSet<string>
+        {
+            "topng", "tojpg", "tobmp", "totga", "towebp",
+        };
+
+        public static string Translate(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+            {
+                return text;
+            }
+            if (Map.TryGetValue(text, out var translated))
+            {
+                return translated;
+            }
+            foreach (var rule in Rules)
+            {
+                var match = rule.Match(text);
+                if (match.Success)
+                {
+                    return "已选中 " + match.Groups[1].Value + " 个对象。";
+                }
+            }
+            foreach (var (prefix, replacement) in Prefixes)
+            {
+                if (text.StartsWith(prefix, StringComparison.Ordinal))
+                {
+                    return replacement + text.Substring(prefix.Length);
+                }
+            }
+            return text;
+        }
+
+        public static void Apply(Form form)
+        {
+            var title = Translate(form.Text);
+            if (title != form.Text)
+            {
+                form.Text = title;
+            }
+            TranslateControl(form);
+            foreach (var field in form.GetType().GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
+            {
+                if (field.GetValue(form) is ContextMenuStrip menu)
+                {
+                    TranslateToolStrip(menu);
+                }
+            }
+        }
+
+        public static void TranslateOpenForms()
+        {
+            foreach (Form form in Application.OpenForms)
+            {
+                Apply(form);
+            }
+        }
+
+        private static void TranslateControl(Control control)
+        {
+            if (!SkipNames.Contains(control.Name))
+            {
+                var text = Translate(control.Text);
+                if (text != control.Text)
+                {
+                    control.Text = text;
+                }
+            }
+            if (control is ListView listView)
+            {
+                foreach (ColumnHeader column in listView.Columns)
+                {
+                    var text = Translate(column.Text);
+                    if (text != column.Text)
+                    {
+                        column.Text = text;
+                    }
+                }
+            }
+            if (control is ComboBox comboBox)
+            {
+                TranslateItems(comboBox.Items);
+            }
+            if (control is ListBox listBox)
+            {
+                TranslateItems(listBox.Items);
+            }
+            if (control is ToolStrip toolStrip)
+            {
+                TranslateToolStrip(toolStrip);
+            }
+            foreach (Control child in control.Controls)
+            {
+                TranslateControl(child);
+            }
+        }
+
+        private static void TranslateItems(IList items)
+        {
+            for (var i = 0; i < items.Count; i++)
+            {
+                if (items[i] is string value)
+                {
+                    var text = Translate(value);
+                    if (text != value)
+                    {
+                        items[i] = text;
+                    }
+                }
+            }
+        }
+
+        private static void TranslateToolStrip(ToolStrip toolStrip)
+        {
+            foreach (ToolStripItem item in toolStrip.Items)
+            {
+                TranslateItem(item);
+            }
+        }
+
+        private static void TranslateItem(ToolStripItem item)
+        {
+            var text = Translate(item.Text);
+            if (text != item.Text)
+            {
+                item.Text = text;
+            }
+            if (item is ToolStripComboBox comboBox)
+            {
+                TranslateItems(comboBox.Items);
+            }
+            if (item is ToolStripDropDownItem dropDown)
+            {
+                foreach (ToolStripItem child in dropDown.DropDownItems)
+                {
+                    TranslateItem(child);
+                }
+            }
+        }
+    }
+}

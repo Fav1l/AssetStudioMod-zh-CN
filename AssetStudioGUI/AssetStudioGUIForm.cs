@@ -105,6 +105,7 @@ namespace AssetStudioGUI
 
         //asset list filter
         private System.Timers.Timer delayTimer;
+        private System.Windows.Forms.Timer localizationTimer;
         private bool enableFiltering;
 
         //tree search
@@ -137,14 +138,20 @@ namespace AssetStudioGUI
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
             ConsoleWindow.RunConsole(Properties.Settings.Default.showConsole);
             InitializeComponent();
+            Localization.Apply(this);
             ApplyColorTheme();
 
             var appAssembly = typeof(Program).Assembly.GetName();
             guiTitle = $"{appAssembly.Name} v{appAssembly.Version}";
+            guiTitle = Localization.Translate(guiTitle);
             Text = guiTitle;
 
             delayTimer = new System.Timers.Timer(800);
             delayTimer.Elapsed += delayTimer_Elapsed;
+
+            localizationTimer = new System.Windows.Forms.Timer { Interval = 500 };
+            localizationTimer.Tick += (s, e) => Localization.TranslateOpenForms();
+            localizationTimer.Start();
 
             displayAll.Checked = Properties.Settings.Default.displayAll;
             parseByTypetreeToolStripMenuItem.Checked = Properties.Settings.Default.useTypetreeLoading;
@@ -607,7 +614,7 @@ namespace AssetStudioGUI
 
         private void treeSearch_Enter(object sender, EventArgs e)
         {
-            if (treeSearch.Text == " Search ")
+            if (treeSearch.Text == " 搜索 ")
             {
                 treeSearch.Text = "";
                 treeSearch.ForeColor = SystemColors.WindowText;
@@ -618,7 +625,7 @@ namespace AssetStudioGUI
         {
             if (treeSearch.Text == "")
             {
-                treeSearch.Text = " Search ";
+                treeSearch.Text = " 搜索 ";
                 treeSearch.ForeColor = SystemColors.GrayText;
             }
         }
@@ -714,7 +721,7 @@ namespace AssetStudioGUI
 
         private void listSearch_Enter(object sender, EventArgs e)
         {
-            if (listSearch.Text == " Filter ")
+            if (listSearch.Text == " 筛选 ")
             {
                 listSearch.Text = "";
                 listSearch.ForeColor = SystemColors.WindowText;
@@ -727,7 +734,7 @@ namespace AssetStudioGUI
             if (listSearch.Text == "")
             {
                 enableFiltering = false;
-                listSearch.Text = " Filter ";
+                listSearch.Text = " 筛选 ";
                 listSearch.ForeColor = SystemColors.GrayText;
                 listSearch.BackColor = SystemColors.Window;
             }
@@ -760,7 +767,7 @@ namespace AssetStudioGUI
         {
             BeginInvoke(new Action(() =>
             {
-                if (listSearch.Text != "" && listSearch.Text != " Filter ")
+                if (listSearch.Text != "" && listSearch.Text != " 筛选 ")
                 {
                     if (listSearchHistory.Items.Count == listSearchHistory.MaxDropDownItems)
                     {
@@ -979,7 +986,7 @@ namespace AssetStudioGUI
             }
             catch (Exception e)
             {
-                MessageBox.Show($"Preview {assetItem.Type}:{assetItem.Text} error\r\n{e.Message}\r\n{e.StackTrace}");
+                MessageBox.Show($"预览 {assetItem.Type}:{assetItem.Text} 出错\r\n{e.Message}\r\n{e.StackTrace}");
             }
         }
 
@@ -1628,7 +1635,7 @@ namespace AssetStudioGUI
             sortColumn = -1;
             reverseSort = false;
             enableFiltering = false;
-            listSearch.Text = " Filter ";
+            listSearch.Text = " 筛选 ";
             listSearch.ForeColor = SystemColors.GrayText;
             listSearch.BackColor = SystemColors.Window;
             if (tabControl1.SelectedIndex == 1)
@@ -2045,7 +2052,7 @@ namespace AssetStudioGUI
                 visibleAssets = exportableAssets;
             }
 
-            if (listSearch.Text != " Filter ")
+            if (listSearch.Text != " 筛选 ")
             {
                 var mode = (ListSearchFilterMode)listSearchFilterMode.SelectedIndex;
                 switch (mode)
@@ -2213,7 +2220,7 @@ namespace AssetStudioGUI
         {
             if (sceneTreeView.Nodes.Count > 500)
             {
-                MessageBox.Show("Too many elements.");
+                MessageBox.Show("元素数量过多。");
                 return;
             }
 
@@ -2244,7 +2251,7 @@ namespace AssetStudioGUI
         private void listSearchFilterMode_SelectedIndexChanged(object sender, EventArgs e)
         {
             listSearch.BackColor = SystemColors.Window;
-            if (listSearch.Text != " Filter ")
+            if (listSearch.Text != " 筛选 ")
             {
                 FilterAssetList();
             }
@@ -2660,7 +2667,7 @@ namespace AssetStudioGUI
             var msg = "Color theme will be changed after restarting the application.\n\n" +
                       "Dark theme support for WinForms is not yet fully implemented and is for evaluation purposes only.\n" +
                       "Better Dark theme support should be added in future .NET versions.";
-            MessageBox.Show(msg, "Info", MessageBoxButtons.OK);
+            MessageBox.Show(msg, "信息", MessageBoxButtons.OK);
         }
 
         //highDpi workaround
